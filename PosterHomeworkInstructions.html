@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A3 Poster Assignment | HUMN 110</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+:root {
+  --ink:    #1A1410;
+  --cream:  #F5F0E8;
+  --rust:   #C94F2A;
+  --gold:   #D4960A;
+  --teal:   #2A8A84;
+  --purple: #6B42C8;
+  --dim:    #7A6858;
+  --border: #D4C8B8;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--cream);
+  color: var(--ink);
+  font-family: 'DM Sans', sans-serif;
+  min-height: 100vh;
+  padding: 40px 20px 60px;
+}
+
+/* Grain texture overlay */
+body::before {
+  content: '';
+  position: fixed; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none; z-index: 0;
+}
+
+.wrap { max-width: 860px; margin: 0 auto; position: relative; z-index: 1; }
+
+/* Header */
+.header {
+  border-top: 6px solid var(--ink);
+  border-bottom: 2px solid var(--ink);
+  padding: 24px 0 18px;
+  margin-bottom: 36px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+}
+.course-tag {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+.main-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(42px, 8vw, 72px);
+  line-height: 0.9;
+  color: var(--ink);
+  letter-spacing: 1px;
+}
+.main-title span { color: var(--rust); }
+
+.due-badge {
+  flex-shrink: 0;
+  background: var(--rust);
+  color: white;
+  padding: 10px 18px;
+  border-radius: 4px;
+  text-align: center;
+  font-family: 'DM Sans', sans-serif;
+}
+.due-badge .due-label { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; opacity: 0.8; }
+.due-badge .due-date  { font-size: 18px; font-weight: 700; margin-top: 2px; }
+.due-badge .due-note  { font-size: 11px; opacity: 0.85; margin-top: 2px; }
+
+/* Section blocks */
+.section {
+  margin-bottom: 28px;
+}
+.section-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--rust);
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.section-label::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+/* The brief paragraph */
+.brief {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(18px, 3vw, 24px);
+  line-height: 1.45;
+  color: var(--ink);
+  border-left: 4px solid var(--gold);
+  padding-left: 20px;
+  margin-bottom: 28px;
+}
+.brief em { font-style: italic; color: var(--rust); }
+
+/* Requirements grid */
+.req-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+  margin-bottom: 28px;
+}
+.req-card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 16px 18px;
+  border-top: 4px solid;
+  position: relative;
+}
+.req-card.c1 { border-top-color: var(--rust); }
+.req-card.c2 { border-top-color: var(--gold); }
+.req-card.c3 { border-top-color: var(--teal); }
+.req-card.c4 { border-top-color: var(--purple); }
+
+.req-icon { font-size: 22px; margin-bottom: 6px; display: block; }
+.req-title { font-weight: 700; font-size: 14px; color: var(--ink); margin-bottom: 4px; }
+.req-body  { font-size: 13px; color: var(--dim); line-height: 1.5; }
+.req-body strong { color: var(--ink); }
+
+/* The big question */
+.big-question {
+  background: var(--ink);
+  color: var(--cream);
+  border-radius: 10px;
+  padding: 28px 32px;
+  margin-bottom: 28px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+.bq-mark {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 80px;
+  line-height: 1;
+  color: var(--gold);
+  flex-shrink: 0;
+}
+.bq-text {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(20px, 3vw, 28px);
+  line-height: 1.35;
+}
+.bq-text em { color: var(--gold); font-style: italic; }
+.bq-sub {
+  margin-top: 8px;
+  font-size: 13px;
+  color: #aaa;
+  font-family: 'DM Sans', sans-serif;
+}
+
+/* What good looks like */
+.checklist {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 20px 24px;
+  margin-bottom: 28px;
+}
+.checklist-title { font-weight: 700; font-size: 13px; color: var(--dim); text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 14px; }
+.check-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 14px;
+  line-height: 1.5;
+}
+.check-item:last-child { border-bottom: none; }
+.check-box {
+  width: 20px; height: 20px;
+  border: 2px solid var(--border);
+  border-radius: 4px;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+.check-text strong { font-weight: 600; color: var(--ink); display: block; }
+.check-text span   { color: var(--dim); font-size: 12px; }
+
+/* Groups table */
+.groups-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+.groups-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 28px;
+  letter-spacing: 1px;
+  color: var(--ink);
+}
+
+.groups-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 8px;
+}
+.group-row {
+  display: flex;
+  align-items: stretch;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  overflow: hidden;
+  background: white;
+}
+.group-num {
+  flex-shrink: 0;
+  width: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 22px;
+  color: white;
+  letter-spacing: 0.5px;
+}
+.group-row:nth-child(10n+1) .group-num  { background: #C94F2A; }
+.group-row:nth-child(10n+2) .group-num  { background: #D4960A; }
+.group-row:nth-child(10n+3) .group-num  { background: #2A8A84; }
+.group-row:nth-child(10n+4) .group-num  { background: #6B42C8; }
+.group-row:nth-child(10n+5) .group-num  { background: #C94F2A; }
+.group-row:nth-child(10n+6) .group-num  { background: #D4960A; }
+.group-row:nth-child(10n+7) .group-num  { background: #2A8A84; }
+.group-row:nth-child(10n+8) .group-num  { background: #6B42C8; }
+.group-row:nth-child(10n+9) .group-num  { background: #C94F2A; }
+.group-row:nth-child(10n+0) .group-num  { background: #D4960A; }
+
+.group-info { padding: 10px 14px; flex: 1; }
+.group-work { font-weight: 600; font-size: 14px; color: var(--ink); line-height: 1.3; }
+.group-artist { font-size: 12px; color: var(--dim); margin-top: 2px; }
+
+/* Footer */
+.footer {
+  border-top: 2px solid var(--ink);
+  margin-top: 40px;
+  padding-top: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11px;
+  color: var(--dim);
+  letter-spacing: 1px;
+}
+.footer strong { color: var(--ink); }
+
+@media (max-width: 600px) {
+  .header { flex-direction: column; }
+  .big-question { flex-direction: column; gap: 8px; }
+  .bq-mark { font-size: 50px; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div>
+      <div class="course-tag">HUMN 110 &nbsp;|&nbsp; Arts and Culture &nbsp;|&nbsp; Lesson 10 Homework</div>
+      <div class="main-title">A3 POSTER<br><span>ASSIGNMENT</span></div>
+    </div>
+    <div class="due-badge">
+      <div class="due-label">Due</div>
+      <div class="due-date">Thursday<br>Jun 12</div>
+      <div class="due-note">Bring physically to class</div>
+    </div>
+  </div>
+
+  <!-- BRIEF -->
+  <div class="section">
+    <div class="section-label">The brief</div>
+    <p class="brief">
+      Your group has been assigned a work of art, culture or creation.
+      Make a <em>physical A3 poster</em> that shows the world what it is,
+      how it was made, and whether you believe it deserves to be called art.
+      Bring it to class on Thursday. You will present it.
+    </p>
+  </div>
+
+  <!-- REQUIREMENTS -->
+  <div class="section">
+    <div class="section-label">Your poster must include</div>
+    <div class="req-grid">
+
+      <div class="req-card c1">
+        <span class="req-icon">🎨</span>
+        <div class="req-title">Show the work</div>
+        <div class="req-body">
+          Print or draw an image of your artwork.<br>
+          <strong>If it moves</strong> (a dance, a film, a song), add a QR code that links directly to a clip or trailer.
+          <strong>If it is static</strong> (a painting, a sculpture, a book cover), print or draw it clearly.
+        </div>
+      </div>
+
+      <div class="req-card c2">
+        <span class="req-icon">⚙️</span>
+        <div class="req-title">Show the creative process</div>
+        <div class="req-body">
+          Map the work onto <strong>Wallas's four stages</strong>: Preparation, Incubation, Illumination, Verification.<br>
+          What did the creator do at each stage? Use evidence, not guesses.
+        </div>
+      </div>
+
+      <div class="req-card c3">
+        <span class="req-icon">❓</span>
+        <div class="req-title">Answer the question</div>
+        <div class="req-body">
+          Write your group's answer to: <strong>Is this art?</strong><br>
+          Take a clear position. Back it up with at least one reason. No fence-sitting.
+        </div>
+      </div>
+
+      <div class="req-card c4">
+        <span class="req-icon">✋</span>
+        <div class="req-title">Make it physical</div>
+        <div class="req-body">
+          <strong>A3 paper only.</strong> Hand-drawn, printed, collaged — your choice.<br>
+          No digital submissions. No photographs of a screen. Bring the physical poster to class.
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- BIG QUESTION -->
+  <div class="big-question">
+    <div class="bq-mark">?</div>
+    <div>
+      <div class="bq-text">
+        Is this <em>art</em> — or is it something else?<br>
+        Your poster must take a side.
+      </div>
+      <div class="bq-sub">Write your position clearly on the poster. Include your reasoning. Use vocabulary from class.</div>
+    </div>
+  </div>
+
+  <!-- CHECKLIST -->
+  <div class="section">
+    <div class="section-label">What a good poster includes</div>
+    <div class="checklist">
+      <div class="checklist-title">Before you bring it to class, check these:</div>
+
+      <div class="check-item">
+        <div class="check-box"></div>
+        <div class="check-text">
+          <strong>A clear image or QR code of the work</strong>
+          <span>Large enough to see clearly. If moving: QR code links to a real clip, not a homepage.</span>
+        </div>
+      </div>
+      <div class="check-item">
+        <div class="check-box"></div>
+        <div class="check-text">
+          <strong>The title, creator and year</strong>
+          <span>Written clearly on the poster. This is your citation.</span>
+        </div>
+      </div>
+      <div class="check-item">
+        <div class="check-box"></div>
+        <div class="check-text">
+          <strong>Wallas's four stages mapped to this work</strong>
+          <span>Each stage labelled. Each stage explained with a specific detail about how this work was created.</span>
+        </div>
+      </div>
+      <div class="check-item">
+        <div class="check-box"></div>
+        <div class="check-text">
+          <strong>A clear YES or NO to "Is this art?"</strong>
+          <span>With at least one sentence of reasoning. Bonus: use a word from this week's vocabulary.</span>
+        </div>
+      </div>
+      <div class="check-item">
+        <div class="check-box"></div>
+        <div class="check-text">
+          <strong>All group members' names</strong>
+          <span>Written on the back.</span>
+        </div>
+      </div>
+      <div class="check-item">
+        <div class="check-box"></div>
+        <div class="check-text">
+          <strong>It is beautiful</strong>
+          <span>You are in an arts course. Make it look like you care.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GROUPS -->
+  <div class="section">
+    <div class="groups-header">
+      <div class="groups-title">YOUR GROUP</div>
+      <div style="font-size:12px;color:var(--dim);">Find your number. That is your artwork.</div>
+    </div>
+
+    <div class="groups-grid">
+
+      <div class="group-row">
+        <div class="group-num">G1</div>
+        <div class="group-info">
+          <div class="group-work">Jerusalema Flash Dances</div>
+          <div class="group-artist">Master KG ft. Nomcebo Zikode &nbsp;&bull;&nbsp; 2020</div>
+        </div>
+      </div>
+
+      <div class="group-row">
+        <div class="group-num">G2</div>
+        <div class="group-info">
+          <div class="group-work">Piss Christ</div>
+          <div class="group-artist">Andres Serrano &nbsp;&bull;&nbsp; 1987</div>
+        </div>
+      </div>
+
+      <div class="group-row">
+        <div class="group-num">G3</div>
+        <div class="group-info">
+          <div class="group-work">Harry Potter and the Philosopher's Stone</div>
+          <div class="group-artist">J.K. Rowling &nbsp;&bull;&nbsp; 1997</div>
+        </div>
+      </div>
+
+      <div class="group-row">
+        <div class="group-num">G4</div>
+        <div class="group-info">
+          <div class="group-work">Metamorphosis of Narcissus</div>
+          <div class="group-artist">Salvador Dali &nbsp;&bull;&nbsp; 1937</div>
+        </div>
+      </div>
+
+      <div class="group-row">
+        <div class="group-num">G5</div>
+        <div class="group-info">
+          <div class="group-work">The Dark Side of the Moon</div>
+          <div class="group-artist">Pink Floyd &nbsp;&bull;&nbsp; 1973</div>
+        </div>
+      </div>
+
+      <div class="group-row">
+        <div class="group-num">G6</div>
+        <div class="group-info">
+          <div class="group-work">Spirited Away</div>
+          <div class="group-artist">Hayao Miyazaki &nbsp;&bull;&nbsp; 2001</div>
+        </div>
+      </div>
+
+      <div class="group-row">
+        <div class="group-num">G7</div>
+        <div class="group-info">
+          <div class="group-work">One Piece</div>
+          <div class="group-artist">Eiichiro Oda &nbsp;&bull;&nbsp; 1997</div>
+        </div>
+      </div>
+
+      <div class="group-row">
+        <div class="group-num">G8</div>
+        <div class="group-info">
+          <div class="group-work">Minecraft</div>
+          <div class="group-artist">Markus Persson / Mojang &nbsp;&bull;&nbsp; 2011</div>
+        </div>
+      </div>
+
+      <div class="group-row">
+        <div class="group-num">G9</div>
+        <div class="group-info">
+          <div class="group-work">The Cronut</div>
+          <div class="group-artist">Dominique Ansel &nbsp;&bull;&nbsp; 2013</div>
+        </div>
+      </div>
+
+      <div class="group-row">
+        <div class="group-num">G10</div>
+        <div class="group-info">
+          <div class="group-work">The Nightman Cometh (Mac's Dance)</div>
+          <div class="group-artist">It's Always Sunny in Philadelphia &nbsp;&bull;&nbsp; 2008</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <span><strong>HUMN 110</strong> &nbsp;|&nbsp; Arts and Culture &nbsp;|&nbsp; American University of Phnom Penh</span>
+    <span>Due <strong>Thursday Jun 12</strong> &nbsp;|&nbsp; Physical poster &nbsp;|&nbsp; A3 only</span>
+  </div>
+
+</div>
+</body>
+</html>

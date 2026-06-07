@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>One Star: Jack White's First Art Show Disappoints Critics | HUMN 110</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Source+Serif+4:ital,wght@0,300;0,400;1,300;1,400&family=DM+Sans:wght@400;500;600&display=swap');
+
+:root {
+  --ink: #1A1410;
+  --cream: #F6F1E8;
+  --rust: #C94F2A;
+  --gold: #B8820A;
+  --teal: #1E7A74;
+  --dim: #7A6858;
+  --border: #D4C4B0;
+  --bg: #FDFAF4;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-weight: 300;
+  line-height: 1.8;
+  padding: 0 0 60px;
+}
+
+.masthead {
+  background: var(--teal);
+  color: white;
+  padding: 12px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+.masthead-course { color: rgba(255,255,255,0.75); }
+.version-badge {
+  background: white;
+  color: var(--teal);
+  padding: 3px 10px;
+  border-radius: 3px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.article-wrap {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.article-header {
+  border-bottom: 3px solid var(--ink);
+  padding: 36px 0 24px;
+  margin-bottom: 28px;
+}
+
+.section-tag {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--teal);
+  margin-bottom: 12px;
+}
+
+.article-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(24px, 5vw, 38px);
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--ink);
+  margin-bottom: 12px;
+}
+
+.article-deck {
+  font-family: 'Source Serif 4', serif;
+  font-size: 16px;
+  font-weight: 300;
+  font-style: italic;
+  color: var(--dim);
+  line-height: 1.5;
+  margin-bottom: 16px;
+  border-left: 3px solid var(--teal);
+  padding-left: 14px;
+}
+
+.article-meta {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 12px;
+  color: var(--dim);
+  border-top: 1px solid var(--border);
+  padding-top: 12px;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* Reading guide */
+.reading-guide {
+  background: var(--cream);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--teal);
+  border-radius: 0 6px 6px 0;
+  padding: 14px 18px;
+  margin-bottom: 20px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  color: var(--dim);
+  line-height: 1.5;
+}
+.reading-guide strong { color: var(--teal); }
+
+.vocab-box {
+  background: var(--cream);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 16px 20px;
+  margin: 0 0 28px;
+}
+.vocab-title {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--teal);
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 8px;
+}
+.vocab-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 4px 24px;
+}
+.vocab-item {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  line-height: 1.5;
+  padding: 3px 0;
+}
+.vocab-item strong { color: var(--teal); font-weight: 600; }
+
+.pull-quote {
+  border-top: 2px solid var(--ink);
+  border-bottom: 1px solid var(--border);
+  margin: 28px 0;
+  padding: 20px 0 16px;
+}
+.pull-quote p {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(16px, 3vw, 20px);
+  font-weight: 400;
+  font-style: italic;
+  line-height: 1.4;
+  color: var(--ink);
+  margin-bottom: 8px;
+}
+.pull-quote cite {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 12px;
+  color: var(--dim);
+  font-style: normal;
+}
+
+.article-body p {
+  margin-bottom: 20px;
+  font-size: clamp(15px, 2.2vw, 17px);
+}
+.article-body p:first-child::first-letter {
+  font-family: 'Playfair Display', serif;
+  font-size: 4em;
+  font-weight: 700;
+  float: left;
+  line-height: 0.8;
+  margin: 4px 8px -4px 0;
+  color: var(--teal);
+}
+
+/* Inline definition tooltips */
+.def {
+  border-bottom: 1px dotted var(--teal);
+  cursor: help;
+  position: relative;
+}
+
+.references {
+  border-top: 2px solid var(--ink);
+  margin-top: 36px;
+  padding-top: 16px;
+}
+.references h3 {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 12px;
+}
+.references p {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 12px;
+  color: var(--dim);
+  line-height: 1.6;
+  margin-bottom: 6px;
+}
+
+.footer-bar { background: var(--teal); height: 4px; margin-top: 40px; }
+</style>
+</head>
+<body>
+
+<div class="masthead">
+  <span class="masthead-course">HUMN 110 &nbsp;|&nbsp; Arts and Culture &nbsp;|&nbsp; Lesson 10</span>
+  <span class="version-badge">VERSION B &nbsp;|&nbsp; B2 Intermediate</span>
+</div>
+
+<div class="article-wrap">
+
+  <div class="article-header">
+    <div class="section-tag">Art &amp; Criticism &nbsp;|&nbsp; June 2026</div>
+    <h1 class="article-title">One Star: Jack White's First Art Show Disappoints Critics</h1>
+    <p class="article-deck">A famous musician opens his first art exhibition in London. The critics are not impressed.</p>
+    <div class="article-meta">
+      <span>Adapted from reviews by Jonathan Jones (<em>The Guardian</em>), Rao (<em>YouTube</em>), and others</span>
+      <span>For educational use &nbsp;|&nbsp; HUMN 110</span>
+    </div>
+  </div>
+
+  <div class="reading-guide">
+    <strong>Reading tip:</strong> This is a shorter, simpler version of the article. Read it all the way through once before answering any questions. If you do not know a word, check the vocabulary box below.
+  </div>
+
+  <div class="vocab-box">
+    <div class="vocab-title">Key Vocabulary</div>
+    <div class="vocab-grid">
+      <div class="vocab-item"><strong>multidisciplinary</strong> — working across different fields</div>
+      <div class="vocab-item"><strong>assemblage</strong> — art made by combining found objects</div>
+      <div class="vocab-item"><strong>debut</strong> — a first public appearance or showing</div>
+      <div class="vocab-item"><strong>authenticity</strong> — being real and genuine, not fake</div>
+      <div class="vocab-item"><strong>visceral</strong> — a strong physical or emotional reaction</div>
+      <div class="vocab-item"><strong>controversy</strong> — strong public disagreement</div>
+      <div class="vocab-item"><strong>reimagine</strong> — to see something in a new way</div>
+      <div class="vocab-item"><strong>dismissive</strong> — treating something as not worth attention</div>
+      <div class="vocab-item"><strong>interdisciplinary</strong> — combining knowledge from different subjects</div>
+      <div class="vocab-item"><strong>craftsman</strong> — a person skilled in making things by hand</div>
+      <div class="vocab-item"><strong>incubation</strong> — an idea developing without conscious thought</div>
+      <div class="vocab-item"><strong>illumination</strong> — a sudden moment of insight or inspiration</div>
+    </div>
+  </div>
+
+  <div class="pull-quote">
+    <p>"White may be a talented musician but as a visual artist, he's a nonstarter."</p>
+    <cite>— Jonathan Jones, The Guardian, one-star review, June 2026</cite>
+  </div>
+
+  <div class="article-body">
+
+    <p>Jack White is one of the most famous musicians in the world. He was the frontman of The White Stripes and he founded Third Man Records. In May 2026, he opened his first visual art exhibition at Newport Street Gallery in London. The show is called <em>These Thoughts May Disappear.</em> It runs until 13 September 2026. Admission is free.</p>
+
+    <p>The critics were not impressed. Jonathan Jones, the art critic of <em>The Guardian</em> newspaper, gave the show one star. He wrote that watching the exhibition was like seeing "a 12-year-old visiting Tate Modern for the first time." He said the work was derivative — meaning it copied other artists' ideas rather than creating new ones. Even the collaborations with famous artists Ai Weiwei and Damien Hirst, Jones argued, could not save the show.</p>
+
+    <p>How did White get a show at such a prestigious gallery? The answer involves Hirst himself. "Nobody encouraged me until Damien did," White explained to <em>Monocle</em> magazine. "I showed him a few pictures of my sculptures, and he said, When's your next show? I said, I've never done a show. Then Damien said, Come to my gallery." Critics have pointed out that an unknown artist with the same work might never have received this opportunity. The art influencer Rao made a viral video about the show. She said: "I wanted to like him. But there was not a single original idea in all of this." She described White's work as "vanity art" — art made by a famous person who wants to be taken seriously, rather than art that earns its own recognition.</p>
+
+    <p>White calls his practice "hardware store art": an interdisciplinary assemblage of carpentry, upholstery and found objects. He is a craftsman who began making things at fifteen years old. He ran an upholstery business in Detroit called Third Man Upholstery. He uses plywood, epoxy resin, metal and found objects to build his sculptures. His influences include mid-century modern design, Marcel Duchamp and Detroit's Cass Corridor artists. Whether the work lives up to these influences depends on who you ask.</p>
+
+    <p>The most important work in the show is <em>The Red Tree</em> (2026). In 2015, White painted a dying tree in his garden bright red. The tree eventually collapsed. For this exhibition, a large replica was built from photographs of the original. It stands in a blue room on artificial grass. Even the more positive reviewers struggled to praise the show without reservation. Leo Dunlop, writing for <em>South London</em> magazine, called <em>The Red Tree</em> "perhaps the exhibition's most successful work," but noted that other pieces risk "feeling more like an exercise in variation than artistic transformation."</p>
+
+    <p>White says the criticism does not surprise him. "When people get to know you for music, they might not want you to do any other art form," he told <em>Artnet News.</em> "The mistakes are usually the best part. You have to get your ego out of the way." He kept his art in incubation for thirty years — private, unseen, developing slowly. Now, with his illumination finally made public, the world has a simple question: does being famous give you the right to call yourself an artist? Or does the work have to earn that title on its own?</p>
+
+  </div>
+
+  <div class="references">
+    <h3>References (APA 7th Edition)</h3>
+    <p>Jones, J. (2026, June 2). Jack White: These Thoughts May Disappear review. <em>The Guardian.</em> https://www.theguardian.com</p>
+    <p>Artnet News. (2026, May 30). Inside Jack White's eccentric show of 'hardware store art.' https://news.artnet.com</p>
+    <p>Stereogum. (2026, June 3). Jack White's debut art exhibition met with skepticism. https://stereogum.com</p>
+    <p>Euronews Culture. (2026, June 5). Jack White's panned exhibition. https://www.euronews.com</p>
+  </div>
+
+</div>
+<div class="footer-bar"></div>
+</body>
+</html>

@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jack White Worksheet | HUMN 110</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@300;400;500;600&display=swap');
+:root {
+  --dark:#0D1F2D; --mid:#1A3A4A; --rust:#E8693A; --gold:#F2B138;
+  --teal:#4ECDC4; --purple:#A78BCA; --light:#F0EBE3; --dim:#8BA3AD;
+  --ok:#2ecc71; --err:#e74c3c;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:var(--dark);color:var(--light);font-family:'Inter',sans-serif;padding-bottom:60px;}
+
+.hero{background:linear-gradient(135deg,#0D1F2D,#1A3A4A);padding:36px 20px 28px;text-align:center;border-bottom:4px solid var(--rust);}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(22px,5vw,38px);color:var(--gold);}
+.hero p{color:var(--dim);font-size:13px;margin-top:6px;}
+
+.wrap{max-width:760px;margin:0 auto;padding:0 18px;}
+
+.prog-bar{height:4px;background:rgba(255,255,255,0.07);margin:20px 0;border-radius:2px;overflow:hidden;}
+.prog-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--rust),var(--gold),var(--teal),var(--purple));border-radius:2px;transition:width .4s;}
+
+.info-card{background:linear-gradient(135deg,#1A3A4A,#112233);border:1px solid var(--teal);border-radius:14px;padding:24px;margin:24px 0;}
+.info-card h2{color:var(--teal);font-size:12px;letter-spacing:2px;text-transform:uppercase;margin-bottom:16px;}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px;}
+.row1{margin-bottom:12px;}
+label{font-size:11px;color:var(--dim);display:block;margin-bottom:4px;letter-spacing:1px;text-transform:uppercase;}
+input[type=text],select,textarea{width:100%;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.13);border-radius:8px;color:var(--light);padding:10px 13px;font-size:14px;font-family:'Inter',sans-serif;transition:border-color .2s;}
+input[type=text]:focus,select:focus,textarea:focus{outline:none;border-color:var(--teal);}
+input[type=text].correct-input{border-color:var(--ok);background:rgba(46,204,113,.08);}
+input[type=text].wrong-input{border-color:var(--err);}
+select option{background:#1A3A4A;}
+textarea{resize:vertical;line-height:1.5;}
+
+.part{background:linear-gradient(135deg,#112233,#0D1F2D);border-radius:14px;margin:18px 0;border:1px solid rgba(255,255,255,0.07);display:none;}
+.part.on{display:block;}
+.ph{padding:16px 20px;display:flex;align-items:center;gap:12px;}
+.pnum{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:17px;flex-shrink:0;color:#0D1F2D;}
+.ptitle{font-size:17px;font-weight:600;}
+.psub{font-size:12px;color:var(--dim);margin-top:2px;}
+.pb{padding:0 20px 20px;}
+
+.p1 .ph{background:rgba(232,105,58,.10);border-bottom:2px solid var(--rust);}
+.p1 .pnum{background:var(--rust);}  .p1 .ptitle{color:var(--rust);}
+.p2 .ph{background:rgba(242,177,56,.08);border-bottom:2px solid var(--gold);}
+.p2 .pnum{background:var(--gold);}  .p2 .ptitle{color:var(--gold);}
+.p3 .ph{background:rgba(78,205,196,.08);border-bottom:2px solid var(--teal);}
+.p3 .pnum{background:var(--teal);}  .p3 .ptitle{color:var(--teal);}
+.p4 .ph{background:rgba(167,139,202,.08);border-bottom:2px solid var(--purple);}
+.p4 .pnum{background:var(--purple);} .p4 .ptitle{color:var(--purple);}
+
+.q{margin:18px 0;}
+.q-text{font-size:14px;font-weight:500;line-height:1.6;margin-bottom:10px;color:var(--light);}
+.q-text strong{color:var(--gold);}
+.q-text em{color:var(--teal);font-style:normal;font-weight:600;}
+
+/* Options (Part 1 + 2) */
+.opts{display:flex;flex-direction:column;gap:7px;}
+.opt{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.11);border-radius:9px;color:var(--light);padding:11px 14px;text-align:left;cursor:pointer;font-size:14px;font-family:'Inter',sans-serif;display:flex;align-items:center;gap:10px;transition:all .15s;}
+.opt:hover:not(:disabled){background:rgba(255,255,255,0.08);border-color:rgba(255,255,255,.22);transform:translateX(2px);}
+.opt .ltr{width:24px;height:24px;border-radius:50%;background:rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0;}
+.opt.ok{background:rgba(46,204,113,.14);border-color:var(--ok);}
+.opt.ok .ltr{background:var(--ok);color:#fff;}
+.opt.bad{background:rgba(231,76,60,.10);border-color:var(--err);}
+.opt.bad .ltr{background:var(--err);color:#fff;}
+.opt:disabled{cursor:default;}
+
+/* Quote match */
+.qmatch{display:flex;flex-direction:column;gap:8px;}
+.qm-row{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,.09);border-radius:10px;padding:12px 14px;}
+.qm-quote{font-size:13px;color:var(--light);font-style:italic;margin-bottom:8px;line-height:1.5;}
+.qm-opts{display:flex;flex-wrap:wrap;gap:6px;}
+.qm-opt{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,.12);border-radius:20px;color:var(--light);padding:5px 14px;cursor:pointer;font-size:12px;font-family:'Inter',sans-serif;transition:all .15s;}
+.qm-opt:hover:not(:disabled){background:rgba(255,255,255,.10);}
+.qm-opt.ok{background:rgba(46,204,113,.18);border-color:var(--ok);color:var(--ok);}
+.qm-opt.bad{background:rgba(231,76,60,.12);border-color:var(--err);color:var(--err);}
+.qm-opt:disabled{cursor:default;}
+
+/* True/False */
+.tf-row{display:flex;gap:8px;align-items:flex-start;margin:8px 0;}
+.tf-btns{display:flex;gap:6px;flex-shrink:0;}
+.tf-btn{padding:6px 14px;border-radius:7px;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.04);color:var(--light);cursor:pointer;font-size:12px;font-family:'Inter',sans-serif;font-weight:600;transition:all .15s;}
+.tf-btn:hover:not(:disabled){background:rgba(255,255,255,.10);}
+.tf-btn.ok{background:rgba(46,204,113,.18);border-color:var(--ok);color:var(--ok);}
+.tf-btn.bad{background:rgba(231,76,60,.12);border-color:var(--err);color:var(--err);}
+.tf-statement{font-size:13px;color:var(--light);line-height:1.5;padding-top:6px;}
+.tf-correct{font-size:12px;color:var(--teal);margin-top:4px;display:none;}
+.tf-correct.show{display:block;}
+
+/* Feedback */
+.fb{margin-top:8px;padding:9px 13px;border-radius:7px;font-size:12px;display:none;}
+.fb.show{display:block;}
+.fb.ok-fb{background:rgba(46,204,113,.10);color:var(--ok);border-left:3px solid var(--ok);}
+.fb.bad-fb{background:rgba(231,76,60,.08);color:#ff8a80;border-left:3px solid var(--err);}
+
+/* Progressive hint */
+.hint-zone{margin-top:6px;}
+.hint-pill{display:inline-block;background:rgba(242,177,56,.10);border:1px solid rgba(242,177,56,.25);border-radius:7px;padding:6px 12px;font-size:12px;color:var(--gold);margin-top:4px;display:none;}
+.hint-pill.show{display:inline-block;}
+
+/* Section labels */
+.sec-label{font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;margin:20px 0 8px;display:block;padding-top:8px;border-top:1px solid rgba(255,255,255,.06);}
+.sec-a{color:var(--teal);}
+.sec-b{color:var(--rust);}
+.sec-c{color:var(--purple);}
+
+/* Opinion field */
+.opinion-wrap{position:relative;}
+.opinion-wrap textarea{padding-bottom:28px;}
+.word-count{position:absolute;bottom:8px;right:12px;font-size:11px;color:var(--dim);}
+.because-check{font-size:11px;margin-top:4px;}
+.because-check.ok{color:var(--ok);}
+.because-check.bad{color:var(--err);}
+
+/* Buttons */
+.btn{border:none;border-radius:9px;padding:12px 26px;font-size:14px;font-weight:600;cursor:pointer;font-family:'Inter',sans-serif;transition:all .2s;margin-top:16px;width:100%;}
+.btn:hover{transform:translateY(-2px);}
+.btn-rust{background:linear-gradient(135deg,var(--rust),#c0522a);color:#fff;}
+.btn-gold{background:linear-gradient(135deg,var(--gold),#c8870a);color:#0D1F2D;}
+.btn-teal{background:linear-gradient(135deg,var(--teal),#2aa89f);color:#0D1F2D;}
+.btn-purple{background:linear-gradient(135deg,var(--purple),#7a5fa0);color:#fff;}
+.btn-green{background:linear-gradient(135deg,var(--ok),#27ae60);color:#fff;}
+
+/* Part 4 */
+.dq{background:rgba(167,139,202,.07);border-left:3px solid var(--purple);border-radius:0 9px 9px 0;padding:14px 16px;margin:10px 0;}
+.dq-num{font-size:10px;color:var(--purple);font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:5px;}
+.nb-box{background:linear-gradient(135deg,rgba(242,177,56,.10),rgba(242,177,56,.03));border:1px solid rgba(242,177,56,.28);border-radius:12px;padding:20px;margin:18px 0;text-align:center;}
+.nb-box .ic{font-size:30px;margin-bottom:8px;}
+.nb-box p{color:var(--gold);font-size:14px;font-weight:600;}
+.nb-box small{color:var(--dim);font-size:12px;display:block;margin-top:5px;}
+
+.photo-zone{border:2px dashed rgba(255,255,255,.13);border-radius:11px;padding:26px;text-align:center;cursor:pointer;margin:14px 0;transition:all .2s;}
+.photo-zone:hover{border-color:var(--purple);background:rgba(167,139,202,.05);}
+.photo-zone input{display:none;}
+.photo-zone .ic{font-size:32px;margin-bottom:8px;}
+.photo-zone p{color:var(--dim);font-size:13px;}
+.photo-zone p strong{color:var(--light);}
+#photoPreview{max-width:100%;max-height:280px;border-radius:9px;margin-top:12px;border:1px solid rgba(255,255,255,.09);display:none;}
+
+.dl-box{background:rgba(46,204,113,.08);border:1px solid var(--ok);border-radius:13px;padding:26px;margin:22px 0;text-align:center;display:none;}
+.dl-box.show{display:block;}
+.dl-box h3{color:var(--ok);font-size:19px;margin-bottom:8px;}
+.dl-box p{color:var(--dim);font-size:13px;margin-bottom:16px;}
+
+.divider{height:1px;background:rgba(255,255,255,.05);margin:10px 0;}
+@media(max-width:480px){.row2{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <h1>Jack White: Reading Worksheet</h1>
+  <p>HUMN 110 &nbsp;|&nbsp; Arts and Culture &nbsp;|&nbsp; Lesson 10</p>
+  <p style="margin-top:4px;color:var(--rust);">Complete all four parts. Download your answers at the end.</p>
+</div>
+
+<div class="wrap">
+  <div class="prog-bar"><div class="prog-fill" id="pf"></div></div>
+
+  <!-- STUDENT INFO -->
+  <div class="info-card">
+    <h2>Your Details</h2>
+    <div class="row2">
+      <div><label>Full Name</label><input type="text" id="sName" placeholder="Your full name"></div>
+      <div><label>Student ID</label><input type="text" id="sId" placeholder="e.g. 2024001"></div>
+    </div>
+    <div class="row1">
+      <label>Reading Version</label>
+      <select id="sLevel">
+        <option value="">Select your version...</option>
+        <option value="A">Version A — Advanced (C1)</option>
+        <option value="B">Version B — Intermediate (B2)</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- ═══ PART 1: SKIM ═══════════════════════════════════════════════ -->
+  <div class="part p1 on" id="p1">
+    <div class="ph"><div class="pnum">1</div><div><div class="ptitle">SKIM</div><div class="psub">Read quickly. Get the main idea.</div></div></div>
+    <div class="pb">
+      <p style="color:var(--dim);font-size:12px;margin:14px 0;font-style:italic;">Read the whole article in 90 seconds. Do not stop to look up words. Then answer this question.</p>
+      <div class="q">
+        <p class="q-text">What is this article mainly about?</p>
+        <div class="opts" id="q1opts">
+          <button class="opt" onclick="skim(this,'A')"><span class="ltr">A</span>A musician who opened his first visual art exhibition to mostly negative critical reviews</button>
+          <button class="opt" onclick="skim(this,'B')"><span class="ltr">B</span>A musician who sold all his artworks for millions of dollars at auction</button>
+          <button class="opt" onclick="skim(this,'C')"><span class="ltr">C</span>Damien Hirst's career as the owner of Newport Street Gallery in London</button>
+          <button class="opt" onclick="skim(this,'D')"><span class="ltr">D</span>An art gallery that only exhibits work by musicians and performers</button>
+        </div>
+        <div class="fb" id="fb1"></div>
+        <div class="hint-pill show" id="h1" style="display:none;">
+          <strong>Hint:</strong> Read only the first and last paragraph. The answer is there.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ PART 2: SCAN ════════════════════════════════════════════════ -->
+  <div class="part p2" id="p2">
+    <div class="ph"><div class="pnum">2</div><div><div class="ptitle">SCAN</div><div class="psub">Find specific details. Do not read every word.</div></div></div>
+    <div class="pb">
+      <p style="color:var(--dim);font-size:12px;margin:14px 0;font-style:italic;">Run your eyes over the text to find names, numbers and facts. All five must be correct to unlock Part 3.</p>
+
+      <div class="q">
+        <p class="q-text">Which newspaper published the one-star review of the exhibition?</p>
+        <div class="opts">
+          <button class="opt" onclick="scan(this,2,'C')"><span class="ltr">A</span>The Times</button>
+          <button class="opt" onclick="scan(this,2,'C')"><span class="ltr">B</span>The Independent</button>
+          <button class="opt" onclick="scan(this,2,'C')"><span class="ltr">C</span>The Guardian</button>
+          <button class="opt" onclick="scan(this,2,'C')"><span class="ltr">D</span>The Telegraph</button>
+        </div>
+        <div class="fb" id="fb2"></div>
+      </div>
+      <div class="divider"></div>
+
+      <div class="q">
+        <p class="q-text">What did critic Jonathan Jones compare the exhibition to?</p>
+        <div class="opts">
+          <button class="opt" onclick="scan(this,3,'B')"><span class="ltr">A</span>A primary school art project on a rainy afternoon</button>
+          <button class="opt" onclick="scan(this,3,'B')"><span class="ltr">B</span>A 12-year-old visiting Tate Modern for the first time</button>
+          <button class="opt" onclick="scan(this,3,'B')"><span class="ltr">C</span>A student degree show at a provincial art college</button>
+          <button class="opt" onclick="scan(this,3,'B')"><span class="ltr">D</span>An amateur painting class in a community centre</button>
+        </div>
+        <div class="fb" id="fb3"></div>
+      </div>
+      <div class="divider"></div>
+
+      <div class="q">
+        <p class="q-text">How did Jack White get invited to show at Newport Street Gallery?</p>
+        <div class="opts">
+          <button class="opt" onclick="scan(this,4,'A')"><span class="ltr">A</span>Damien Hirst saw photographs of his sculptures and personally invited him</button>
+          <button class="opt" onclick="scan(this,4,'A')"><span class="ltr">B</span>He applied to the gallery through a formal submission process</button>
+          <button class="opt" onclick="scan(this,4,'A')"><span class="ltr">C</span>Ai Weiwei recommended him to the gallery committee</button>
+          <button class="opt" onclick="scan(this,4,'A')"><span class="ltr">D</span>He paid to rent the gallery space himself</button>
+        </div>
+        <div class="fb" id="fb4"></div>
+      </div>
+      <div class="divider"></div>
+
+      <div class="q">
+        <p class="q-text">What is The Red Tree?</p>
+        <div class="opts">
+          <button class="opt" onclick="scan(this,5,'D')"><span class="ltr">A</span>A painting of a tree White made during his time studying art in Detroit</button>
+          <button class="opt" onclick="scan(this,5,'D')"><span class="ltr">B</span>A living tree White planted and painted inside the gallery</button>
+          <button class="opt" onclick="scan(this,5,'D')"><span class="ltr">C</span>A sculpture Damien Hirst made specifically for this exhibition</button>
+          <button class="opt" onclick="scan(this,5,'D')"><span class="ltr">D</span>A resin replica of a dying tree White originally painted red in 2015</button>
+        </div>
+        <div class="fb" id="fb5"></div>
+      </div>
+      <div class="divider"></div>
+
+      <div class="q">
+        <p class="q-text">What term does the art influencer Rao use to describe White's exhibition?</p>
+        <div class="opts">
+          <button class="opt" onclick="scan(this,6,'B')"><span class="ltr">A</span>Celebrity art</button>
+          <button class="opt" onclick="scan(this,6,'B')"><span class="ltr">B</span>Vanity art</button>
+          <button class="opt" onclick="scan(this,6,'B')"><span class="ltr">C</span>Hardware store art</button>
+          <button class="opt" onclick="scan(this,6,'B')"><span class="ltr">D</span>Assemblage art</button>
+        </div>
+        <div class="fb" id="fb6"></div>
+      </div>
+
+      <button class="btn btn-gold" id="scanBtn" onclick="submitScan()" style="display:none;">All correct — unlock Part 3</button>
+    </div>
+  </div>
+
+  <!-- ═══ PART 3: COMPREHENSION ════════════════════════════════════════ -->
+  <div class="part p3" id="p3">
+    <div class="ph"><div class="pnum">3</div><div><div class="ptitle">COMPREHENSION</div><div class="psub">Read carefully. Different questions to Parts 1 and 2.</div></div></div>
+    <div class="pb">
+      <p style="color:var(--dim);font-size:12px;margin:14px 0;font-style:italic;">These questions cover details and ideas not tested in Parts 1 or 2. Complete all sections to unlock Part 4.</p>
+
+      <!-- SECTION A: GAP FILL with progressive hints -->
+      <span class="sec-label sec-a">Section A — Fill in the blank</span>
+
+      <div class="q">
+        <p class="q-text">White calls his practice a synthesis of carpentry, upholstery, <em>___________</em> and reappropriation.</p>
+        <input type="text" id="f1" placeholder="Type your answer..." oninput="gapFill('f1', ['assemblage','assembly'], 'fbf1', 'hf1a', 'hf1b', 'a_______e', 'Think: art made by combining found objects together.')">
+        <div class="fb" id="fbf1"></div>
+        <div class="hint-zone">
+          <div class="hint-pill" id="hf1a">First and last letters: <strong>a _ _ _ _ _ _ _ e</strong></div>
+          <div class="hint-pill" id="hf1b">Hint: art made by combining found objects together.</div>
+        </div>
+      </div>
+
+      <div class="q">
+        <p class="q-text">White ran an upholstery business in Detroit called Third Man <em>___________</em> at the age of fifteen.</p>
+        <input type="text" id="f2" placeholder="Type your answer..." oninput="gapFill('f2', ['upholstery'], 'fbf2', 'hf2a', 'hf2b', 'u_________y', 'Think: the name of the business matches the type of work he did.')">
+        <div class="fb" id="fbf2"></div>
+        <div class="hint-zone">
+          <div class="hint-pill" id="hf2a">First and last letters: <strong>u _ _ _ _ _ _ _ _ y</strong></div>
+          <div class="hint-pill" id="hf2b">Hint: the business name matches the type of craft work he did.</div>
+        </div>
+      </div>
+
+      <div class="q">
+        <p class="q-text">"You have to get your <em>___________</em> out of the way." — Jack White</p>
+        <input type="text" id="f3" placeholder="Type your answer..." oninput="gapFill('f3', ['ego'], 'fbf3', 'hf3a', 'hf3b', 'e_o', 'Think: the part of yourself that wants to be praised and recognised.')">
+        <div class="fb" id="fbf3"></div>
+        <div class="hint-zone">
+          <div class="hint-pill" id="hf3a">First and last letters: <strong>e _ o</strong></div>
+          <div class="hint-pill" id="hf3b">Hint: the part of yourself that wants praise and recognition.</div>
+        </div>
+      </div>
+
+      <div class="q">
+        <p class="q-text">White's influences include mid-century modern design and the De <em>___________</em> movement.</p>
+        <input type="text" id="f4" placeholder="Type your answer..." oninput="gapFill('f4', ['stijl','stjil'], 'fbf4', 'hf4a', 'hf4b', 'S_____', 'Think: a Dutch modernist art and design movement, known for primary colours and straight lines.')">
+        <div class="fb" id="fbf4"></div>
+        <div class="hint-zone">
+          <div class="hint-pill" id="hf4a">First and last letters: <strong>S _ _ _ l</strong></div>
+          <div class="hint-pill" id="hf4b">Hint: Dutch modernist movement — primary colours, straight lines.</div>
+        </div>
+      </div>
+
+      <!-- SECTION B: QUOTE MATCH + TRUE/FALSE -->
+      <span class="sec-label sec-b">Section B — Who said it? Match the quote to the speaker.</span>
+
+      <div class="q">
+        <p class="q-text">Match each quote to the correct speaker. Only one answer is correct for each.</p>
+        <div class="qmatch" id="qmatch">
+
+          <div class="qm-row" id="qmr1">
+            <div class="qm-quote">"Not even the collaborations with Ai Weiwei and Damien Hirst can save this show."</div>
+            <div class="qm-opts">
+              <button class="qm-opt" onclick="qmatch(1,this,'jones')">Jonathan Jones</button>
+              <button class="qm-opt" onclick="qmatch(1,this,'rao')">Rao</button>
+              <button class="qm-opt" onclick="qmatch(1,this,'white')">Jack White</button>
+              <button class="qm-opt" onclick="qmatch(1,this,'dunlop')">Leo Dunlop</button>
+            </div>
+            <div class="fb" id="fbqm1"></div>
+          </div>
+
+          <div class="qm-row" id="qmr2">
+            <div class="qm-quote">"I can't help myself — I love concealing surprises."</div>
+            <div class="qm-opts">
+              <button class="qm-opt" onclick="qmatch(2,this,'jones')">Jonathan Jones</button>
+              <button class="qm-opt" onclick="qmatch(2,this,'rao')">Rao</button>
+              <button class="qm-opt" onclick="qmatch(2,this,'white')">Jack White</button>
+              <button class="qm-opt" onclick="qmatch(2,this,'dunlop')">Leo Dunlop</button>
+            </div>
+            <div class="fb" id="fbqm2"></div>
+          </div>
+
+          <div class="qm-row" id="qmr3">
+            <div class="qm-quote">"The art world consistently validating this kind of stuff just supports people's belief that crap is seen as good art."</div>
+            <div class="qm-opts">
+              <button class="qm-opt" onclick="qmatch(3,this,'jones')">Jonathan Jones</button>
+              <button class="qm-opt" onclick="qmatch(3,this,'rao')">Rao</button>
+              <button class="qm-opt" onclick="qmatch(3,this,'white')">Jack White</button>
+              <button class="qm-opt" onclick="qmatch(3,this,'dunlop')">Leo Dunlop</button>
+            </div>
+            <div class="fb" id="fbqm3"></div>
+          </div>
+
+          <div class="qm-row" id="qmr4">
+            <div class="qm-quote">"White's strongest works are his pieces of furniture — here his artistic voice is most defined."</div>
+            <div class="qm-opts">
+              <button class="qm-opt" onclick="qmatch(4,this,'jones')">Jonathan Jones</button>
+              <button class="qm-opt" onclick="qmatch(4,this,'rao')">Rao</button>
+              <button class="qm-opt" onclick="qmatch(4,this,'white')">Jack White</button>
+              <button class="qm-opt" onclick="qmatch(4,this,'dunlop')">Leo Dunlop</button>
+            </div>
+            <div class="fb" id="fbqm4"></div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="q">
+        <p class="q-text" style="margin-bottom:14px;"><strong>True or False?</strong> Select your answer. If the statement is false, the correction will appear.</p>
+
+        <div class="tf-row">
+          <div>
+            <div class="tf-statement">Jack White has been showing his visual art publicly for over thirty years.</div>
+            <div class="tf-btns" style="margin-top:6px;">
+              <button class="tf-btn" onclick="tf(this,1,'false')">True</button>
+              <button class="tf-btn" onclick="tf(this,1,'false')">False</button>
+            </div>
+            <div class="tf-correct" id="tfc1">The statement is false. White made art <strong>privately</strong> for thirty years. This was his first public exhibition.</div>
+            <div class="fb" id="fbtf1"></div>
+          </div>
+        </div>
+
+        <div class="tf-row" style="margin-top:12px;">
+          <div>
+            <div class="tf-statement">The exhibition at Newport Street Gallery is free to visit.</div>
+            <div class="tf-btns" style="margin-top:6px;">
+              <button class="tf-btn" onclick="tf(this,2,'true')">True</button>
+              <button class="tf-btn" onclick="tf(this,2,'true')">False</button>
+            </div>
+            <div class="tf-correct" id="tfc2">Correct. Admission is free.</div>
+            <div class="fb" id="fbtf2"></div>
+          </div>
+        </div>
+
+        <div class="tf-row" style="margin-top:12px;">
+          <div>
+            <div class="tf-statement">Jonathan Jones gave the exhibition five stars in The Guardian.</div>
+            <div class="tf-btns" style="margin-top:6px;">
+              <button class="tf-btn" onclick="tf(this,3,'false')">True</button>
+              <button class="tf-btn" onclick="tf(this,3,'false')">False</button>
+            </div>
+            <div class="tf-correct" id="tfc3">The statement is false. Jones gave it <strong>one star</strong> — his review was one of the most scathing responses to the show.</div>
+            <div class="fb" id="fbtf3"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION C: CONSTRAINED OPINION -->
+      <span class="sec-label sec-c">Section C — Your opinion (3 sentences, use the word "because")</span>
+
+      <div class="q">
+        <p class="q-text">Which view do you agree with more — <strong>Jonathan Jones</strong> (the work is derivative and undeserving) or <strong>Jack White</strong> (the process and passion are what matter)? Write exactly 3 sentences. You must use the word <em>because</em> at least once.</p>
+        <div class="opinion-wrap">
+          <textarea id="opinion" rows="5" placeholder="I agree with... because... The evidence for this is... However..." oninput="checkOpinion()"></textarea>
+          <span class="word-count" id="wc">0 words</span>
+        </div>
+        <div class="because-check" id="becauseCheck"></div>
+        <div class="fb" id="fbopinion"></div>
+      </div>
+
+      <button class="btn btn-teal" id="compBtn" onclick="submitComp()" style="display:none;">All done — unlock Part 4</button>
+    </div>
+  </div>
+
+  <!-- ═══ PART 4: DISCUSSION PREP ══════════════════════════════════════ -->
+  <div class="part p4" id="p4">
+    <div class="ph"><div class="pnum">4</div><div><div class="ptitle">DISCUSSION PREP</div><div class="psub">Prepare your voice for the class discussion.</div></div></div>
+    <div class="pb">
+      <div class="nb-box">
+        <div class="ic">📓</div>
+        <p>Write in your notebook. Not on screen.</p>
+        <small>Use these questions to prepare your position. You will speak in class. When ready, photograph your notebook and upload below.</small>
+      </div>
+
+      <div class="dq">
+        <div class="dq-num">Discussion Question 1</div>
+        <p>Is Jack White an artist? Take a clear position. Use evidence from the article and at least one vocabulary word from today.</p>
+      </div>
+      <div class="dq">
+        <div class="dq-num">Discussion Question 2</div>
+        <p>Jonathan Jones gave the show one star. Is his authority as a critic enough to dismiss the work? Which Perry mode is Jones in? Which mode would you need to be in to challenge him?</p>
+      </div>
+      <div class="dq">
+        <div class="dq-num">Discussion Question 3</div>
+        <p>Would this exhibition exist without Damien Hirst? Does that matter? Is access to the art world always about who you know?</p>
+      </div>
+      <div class="dq">
+        <div class="dq-num">Challenge (optional)</div>
+        <p>Which Wallas stage best describes Jack White's journey? Find one specific detail from the article as evidence.</p>
+      </div>
+
+      <div style="margin-top:20px;">
+        <label style="font-size:12px;color:var(--purple);font-weight:600;letter-spacing:1px;text-transform:uppercase;display:block;margin-bottom:8px;">Upload a photo of your notebook</label>
+        <div class="photo-zone" onclick="document.getElementById('photoIn').click()">
+          <input type="file" id="photoIn" accept="image/*" capture="environment" onchange="loadPhoto(this)">
+          <div class="ic">📸</div>
+          <p><strong>Tap to photograph your notes</strong></p>
+          <p>Take a photo or choose from your gallery</p>
+        </div>
+        <img id="photoPreview" alt="Notebook photo">
+      </div>
+
+      <button class="btn btn-purple" onclick="finish()" style="margin-top:18px;">I have written my notes and uploaded my photo. Done.</button>
+    </div>
+  </div>
+
+  <!-- DOWNLOAD -->
+  <div class="dl-box" id="dlBox">
+    <h3>✓ Worksheet Complete</h3>
+    <p>Download your answers and submit to Canvas &gt; Lesson 10 &gt; Worksheet Submission.</p>
+    <button class="btn btn-green" onclick="dl()">Download My Answers</button>
+    <p style="margin-top:12px;font-size:11px;color:var(--dim);">Attach the downloaded file to the Canvas assignment.</p>
+  </div>
+</div>
+
+<script>
+// ── State ──────────────────────────────────────────────────────────
+const S = {
+  p1done: false,
+  scan: {2:null,3:null,4:null,5:null,6:null},
+  p2done: false,
+  gap: {f1:false,f2:false,f3:false,f4:false},
+  gapAttempts: {f1:0,f2:0,f3:0,f4:0},
+  qm: {1:false,2:false,3:false,4:false},
+  tf: {1:false,2:false,3:false},
+  opinion: false,
+  p3done: false,
+  photo: null,
+};
+
+const SCAN_OK  = {2:'C',3:'B',4:'A',5:'D',6:'B'};
+const QM_OK    = {1:'jones',2:'white',3:'rao',4:'dunlop'};
+const TF_OK    = {1:'false',2:'true',3:'false'};
+
+const SCAN_FB = {
+  2:{ok:"Correct. The Guardian published Jonathan Jones's one-star review.",bad:"Look for the newspaper name in the text."},
+  3:{ok:"Correct. Jones wrote it was like a 12-year-old visiting Tate Modern.",bad:"Scan for Jones's exact comparison — look for a number and a gallery name."},
+  4:{ok:"Correct. Hirst saw photos of White's sculptures and invited him to the gallery.",bad:"Find the section where White explains how the exhibition came about."},
+  5:{ok:"Correct. The Red Tree is a resin replica of a dying tree White painted red in 2015.",bad:"Scan for 'The Red Tree'. The description is close by."},
+  6:{ok:"Correct. Rao called it 'vanity art'.",bad:"Look for Rao's exact words. The term is in the text."},
+};
+
+const QM_FB = {
+  1:{ok:"Correct. This was Jones's verdict in his one-star Guardian review.",bad:"This is a critical dismissal. Which reviewer gave the show one star?"},
+  2:{ok:"Correct. White said this about hiding poems in sofas — concealing surprises.",bad:"This is a playful, personal statement. Which speaker is most personal about their process?"},
+  3:{ok:"Correct. Rao made this argument in her viral video response.",bad:"This is a strong public criticism of the art world. Who made the viral video?"},
+  4:{ok:"Correct. Dunlop noted White's furniture was his strongest, most defined work.",bad:"This is a measured, positive observation about specific works. Which reviewer was more balanced?"},
+};
+
+// ── Utilities ──────────────────────────────────────────────────────
+function norm(s){ return s.toLowerCase().trim().replace(/[.,'"!?]/g,''); }
+
+function prog(){
+  let p=0;
+  if(S.p1done) p+=25;
+  if(S.p2done) p+=25;
+  if(S.p3done) p+=25;
+  if(document.getElementById('dlBox').classList.contains('show')) p+=25;
+  document.getElementById('pf').style.width=p+'%';
+}
+
+function showPart(id){
+  document.getElementById(id).classList.add('on');
+  setTimeout(()=>document.getElementById(id).scrollIntoView({behavior:'smooth',block:'start'}),100);
+}
+
+function setFb(id,ok,msg){
+  const el=document.getElementById(id);
+  el.textContent=(ok?'✓ ':'✗ ')+msg;
+  el.className='fb '+(ok?'ok-fb':'bad-fb')+' show';
+}
+
+// ── Part 1: Skim ───────────────────────────────────────────────────
+function skim(btn, ans){
+  if(S.p1done) return;
+  document.querySelectorAll('#q1opts .opt').forEach(b=>b.disabled=true);
+  if(ans==='A'){
+    btn.classList.add('ok');
+    setFb('fb1',true,"Correct. The article covers White's debut exhibition and the controversy surrounding it.");
+    S.p1done=true; prog();
+    setTimeout(()=>showPart('p2'),800);
+  } else {
+    btn.classList.add('bad');
+    setFb('fb1',false,"Think about what the whole article discusses.");
+    document.getElementById('h1').style.display='inline-block';
+    setTimeout(()=>{
+      document.querySelectorAll('#q1opts .opt').forEach(b=>{b.disabled=false;b.classList.remove('bad');});
+      document.getElementById('fb1').classList.remove('show');
+    },2500);
+  }
+}
+
+// ── Part 2: Scan ───────────────────────────────────────────────────
+function scan(btn, qn, correct){
+  if(S.scan[qn]) return;
+  const letter=btn.querySelector('.ltr').textContent;
+  S.scan[qn]=letter;
+  btn.parentElement.querySelectorAll('.opt').forEach(b=>b.disabled=true);
+  const ok=letter===SCAN_OK[qn];
+  btn.classList.add(ok?'ok':'bad');
+  setFb('fb'+qn,ok,ok?SCAN_FB[qn].ok:SCAN_FB[qn].bad);
+  if(!ok){
+    setTimeout(()=>{
+      btn.parentElement.querySelectorAll('.opt').forEach(b=>{b.disabled=false;b.classList.remove('bad');});
+      S.scan[qn]=null;
+      document.getElementById('fb'+qn).classList.remove('show');
+    },2800);
+  }
+  checkScan();
+}
+
+function checkScan(){
+  const all=Object.keys(SCAN_OK).every(q=>S.scan[parseInt(q)]===SCAN_OK[q]);
+  document.getElementById('scanBtn').style.display=all?'block':'none';
+}
+
+function submitScan(){
+  S.p2done=true; prog();
+  document.getElementById('scanBtn').style.display='none';
+  setTimeout(()=>showPart('p3'),400);
+}
+
+// ── Part 3: Gap Fill with progressive hints ────────────────────────
+function gapFill(id, accepted, fbId, hint1Id, hint2Id, hint1Text, hint2Text){
+  const val = norm(document.getElementById(id).value);
+  const el  = document.getElementById(id);
+  const fbEl= document.getElementById(fbId);
+  const h1  = document.getElementById(hint1Id);
+  const h2  = document.getElementById(hint2Id);
+
+  if(!val){
+    el.className=''; fbEl.className='fb';
+    S.gap[id]=false; checkComp(); return;
+  }
+
+  const ok = accepted.some(a=>norm(a)===val || val.includes(norm(a)));
+
+  if(ok){
+    S.gap[id]=true;
+    el.classList.add('correct-input');
+    setFb(fbId,true,'Correct.');
+    h1.classList.remove('show'); h2.classList.remove('show');
+    checkComp();
+    return;
+  }
+
+  // Wrong
+  S.gap[id]=false;
+  el.classList.add('wrong-input');
+  S.gapAttempts[id]++;
+
+  if(S.gapAttempts[id]>=6){
+    h1.textContent='First and last letters: ' + hint1Text;
+    h1.classList.add('show');
+    h2.textContent='Hint: '+hint2Text;
+    h2.classList.add('show');
+    setFb(fbId,false,'Keep trying. Both hints are now showing.');
+  } else if(S.gapAttempts[id]>=3){
+    h1.textContent='First and last letters: '+hint1Text;
+    h1.classList.add('show');
+    setFb(fbId,false,'Not quite. A letter hint is now showing.');
+  } else {
+    setFb(fbId,false,`Not quite. (Attempt ${S.gapAttempts[id]} of 3 before a hint appears.)`);
+  }
+
+  // Reset wrong style after delay
+  setTimeout(()=>{
+    el.classList.remove('wrong-input');
+    fbEl.classList.remove('show');
+  },2500);
+
+  checkComp();
+}
+
+// ── Part 3: Quote match ────────────────────────────────────────────
+function qmatch(qn, btn, ans){
+  if(S.qm[qn]) return;
+  btn.parentElement.querySelectorAll('.qm-opt').forEach(b=>b.disabled=true);
+  const ok = ans===QM_OK[qn];
+  btn.classList.add(ok?'ok':'bad');
+  setFb('fbqm'+qn, ok, ok?QM_FB[qn].ok:QM_FB[qn].bad);
+  if(ok){
+    S.qm[qn]=true;
+  } else {
+    setTimeout(()=>{
+      btn.parentElement.querySelectorAll('.qm-opt').forEach(b=>{b.disabled=false;b.classList.remove('bad');});
+      document.getElementById('fbqm'+qn).classList.remove('show');
+    },2800);
+  }
+  checkComp();
+}
+
+// ── Part 3: True/False ─────────────────────────────────────────────
+function tf(btn, qn, correct){
+  if(S.tf[qn]) return;
+  const clicked = btn.textContent.toLowerCase();
+  const row = btn.parentElement;
+  row.querySelectorAll('.tf-btn').forEach(b=>b.disabled=true);
+  const ok = clicked===TF_OK[qn];
+  btn.classList.add(ok?'ok':'bad');
+  S.tf[qn]=ok;
+
+  const correction = document.getElementById('tfc'+qn);
+  if(ok){
+    setFb('fbtf'+qn,true,'Correct.');
+    if(TF_OK[qn]==='true') correction.classList.add('show');
+  } else {
+    setFb('fbtf'+qn,false,'Incorrect. Read the correction below.');
+    correction.classList.add('show');
+    // Allow retry after delay
+    setTimeout(()=>{
+      row.querySelectorAll('.tf-btn').forEach(b=>{b.disabled=false;b.classList.remove('bad');});
+      document.getElementById('fbtf'+qn).classList.remove('show');
+    },3000);
+  }
+  checkComp();
+}
+
+// ── Part 3: Opinion ────────────────────────────────────────────────
+function checkOpinion(){
+  const text = document.getElementById('opinion').value.trim();
+  const words = text.split(/\s+/).filter(w=>w.length>0);
+  const wc = words.length;
+  document.getElementById('wc').textContent = wc+' words';
+
+  const hasBecause = text.toLowerCase().includes('because');
+  const bcEl = document.getElementById('becauseCheck');
+  bcEl.textContent = hasBecause ? '✓ Contains "because"' : '✗ You must use the word "because" at least once.';
+  bcEl.className = 'because-check '+(hasBecause?'ok':'bad');
+
+  const ok = wc>=20 && hasBecause;
+  S.opinion = ok;
+  if(ok){
+    setFb('fbopinion',true,'Answer recorded.');
+  } else if(wc>0){
+    const missing = [];
+    if(wc<20) missing.push(`write more (${wc}/20 words minimum)`);
+    if(!hasBecause) missing.push('include the word "because"');
+    setFb('fbopinion',false,'Almost: '+missing.join(' and ')+'.');
+  } else {
+    document.getElementById('fbopinion').classList.remove('show');
+  }
+  checkComp();
+}
+
+function checkComp(){
+  const gapOk = Object.values(S.gap).every(v=>v);
+  const qmOk  = Object.values(S.qm).every(v=>v);
+  const tfOk  = Object.values(S.tf).every(v=>v);
+  const all   = gapOk && qmOk && tfOk && S.opinion;
+  document.getElementById('compBtn').style.display = all?'block':'none';
+}
+
+function submitComp(){
+  S.p3done=true; prog();
+  document.getElementById('compBtn').style.display='none';
+  setTimeout(()=>showPart('p4'),400);
+}
+
+// ── Part 4 ─────────────────────────────────────────────────────────
+function loadPhoto(input){
+  const file=input.files[0]; if(!file) return;
+  const reader=new FileReader();
+  reader.onload=e=>{
+    S.photo=e.target.result;
+    const pr=document.getElementById('photoPreview');
+    pr.src=e.target.result; pr.style.display='block';
+  };
+  reader.readAsDataURL(file);
+}
+
+function finish(){
+  document.getElementById('dlBox').classList.add('show');
+  prog();
+  document.getElementById('dlBox').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+// ── Download ───────────────────────────────────────────────────────
+function dl(){
+  const name  = document.getElementById('sName').value||'Unknown';
+  const sid   = document.getElementById('sId').value  ||'Unknown';
+  const level = document.getElementById('sLevel').value||'Unknown';
+  const ts    = new Date().toLocaleString();
+
+  const scanLabels={2:'Newspaper',3:'Jones comparison',4:'How invited',5:'The Red Tree',6:"Rao's term"};
+  let scanTxt='';
+  Object.entries(scanLabels).forEach(([q,l])=>{
+    const g=S.scan[parseInt(q)]||'?'; const r=SCAN_OK[q];
+    scanTxt+=`  ${l}: ${g} | Correct: ${r} | ${g===r?'CORRECT':'WRONG'}\n`;
+  });
+
+  const gapLabels={f1:'assemblage',f2:'Upholstery',f3:'ego',f4:'Stijl'};
+  let gapTxt='';
+  Object.entries(gapLabels).forEach(([id,ans])=>{
+    const el=document.getElementById(id);
+    const v=el?el.value:''; const ok=S.gap[id];
+    gapTxt+=`  "${ans}": Student wrote "${v}" | ${ok?'CORRECT':'INCOMPLETE'}\n`;
+  });
+
+  const qmLabels={1:'Jones quote',2:'White quote',3:'Rao quote',4:'Dunlop quote'};
+  let qmTxt='';
+  Object.entries(qmLabels).forEach(([qn,l])=>{
+    qmTxt+=`  ${l}: ${S.qm[parseInt(qn)]?'CORRECT':'INCORRECT'}\n`;
+  });
+
+  const tfLabels={1:'Art shown publicly 30 years (False)',2:'Exhibition free (True)',3:'Jones gave 5 stars (False)'};
+  let tfTxt='';
+  Object.entries(tfLabels).forEach(([qn,l])=>{
+    tfTxt+=`  ${l}: ${S.tf[parseInt(qn)]?'CORRECT':'INCORRECT'}\n`;
+  });
+
+  const opinionVal=document.getElementById('opinion').value;
+
+  const summary=`HUMN 110 — LESSON 10 WORKSHEET
+==============================
+Student:   ${name}
+ID:        ${sid}
+Level:     Version ${level}
+Submitted: ${ts}
+
+PART 1 — SKIM: ${S.p1done?'Complete':'Incomplete'}
+
+PART 2 — SCAN
+${scanTxt}
+PART 3 — COMPREHENSION
+Gap fills:
+${gapTxt}
+Quote match:
+${qmTxt}
+True/False:
+${tfTxt}
+Opinion (Section C):
+  ${opinionVal}
+
+PART 4 — DISCUSSION PREP
+  Notebook photo: ${S.photo?'Submitted':'Not submitted'}
+==============================
+Submit to: Canvas > Lesson 10 > Worksheet Submission
+`;
+
+  const payload={
+    meta:{student:name,id:sid,level,submittedAt:ts},
+    p1:{done:S.p1done},
+    p2:{answers:S.scan,correct:SCAN_OK},
+    p3:{
+      gaps:Object.fromEntries(Object.keys(gapLabels).map(id=>[id,document.getElementById(id)?.value||''])),
+      gapCorrect:S.gap,
+      quotematch:S.qm,
+      trueFalse:S.tf,
+      opinion:opinionVal,
+    },
+    p4:{photoIncluded:!!S.photo,photoData:S.photo||null},
+  };
+
+  const blob=new Blob([JSON.stringify({summary,payload},null,2)],{type:'application/json'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url; a.download=`L10_${name.replace(/\s+/g,'_')}_${sid}.json`;
+  a.click(); URL.revokeObjectURL(url);
+}
+</script>
+</body>
+</html>

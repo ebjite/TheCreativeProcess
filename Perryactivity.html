@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Perry's Matrix | HUMN 110</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --bg:      #F0EDF8;
+  --surface: #FFFFFF;
+  --border:  #D8D0EC;
+  --ink:     #1A1235;
+  --mid:     #3D2E6B;
+  --rust:    #E8693A;
+  --gold:    #D4960A;
+  --teal:    #1A8A84;
+  --purple:  #6B42C8;
+  --green:   #1A8A4A;
+  --lilac:   #B8A8E8;
+  --lblue:   #A8D4E8;
+  --ok:      #1A8A4A;
+  --err:     #C0392B;
+  --dim:     #7A6898;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; touch-action: manipulation; }
+
+body {
+  background: linear-gradient(135deg, #E8E0F8 0%, #D8EAF4 50%, #E4D8F0 100%);
+  min-height: 100vh;
+  font-family: 'Inter', sans-serif;
+  color: var(--ink);
+  padding-bottom: 40px;
+}
+
+.hero {
+  background: linear-gradient(135deg, #2D1660 0%, #1A3A6A 100%);
+  padding: 28px 20px 22px;
+  text-align: center;
+  border-bottom: 4px solid var(--rust);
+}
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(20px, 4vw, 32px);
+  color: #F2B138;
+  margin-bottom: 6px;
+}
+.hero p { color: #B8A8D8; font-size: 13px; }
+.hero .sub { color: #8898C8; font-size: 12px; margin-top: 4px; }
+
+.wrap { max-width: 1100px; margin: 0 auto; padding: 0 16px; }
+
+/* Progress */
+.prog-row { display: flex; align-items: center; gap: 12px; margin: 16px 0; }
+.prog-bar { flex: 1; height: 6px; background: var(--border); border-radius: 3px; overflow: hidden; }
+.prog-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--rust), var(--purple)); border-radius: 3px; transition: width .4s; }
+.prog-label { font-size: 12px; color: var(--dim); font-weight: 600; min-width: 60px; text-align: right; }
+
+/* Instructions */
+.instructions {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px 20px;
+  margin: 16px 0;
+  border-left: 4px solid var(--purple);
+}
+.instructions h3 { color: var(--purple); font-size: 13px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 8px; }
+.instructions p { font-size: 13px; color: var(--mid); line-height: 1.6; }
+
+/* CARDS */
+.cards-section { margin: 16px 0; }
+.cards-title {
+  font-size: 11px; font-weight: 700; letter-spacing: 1.5px;
+  text-transform: uppercase; color: var(--dim);
+  margin-bottom: 10px; display: block;
+}
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 10px;
+}
+
+.card {
+  background: white;
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 14px;
+  cursor: grab;
+  transition: all .2s;
+  user-select: none;
+  position: relative;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+.card:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(0,0,0,0.12); }
+.card.dragging { opacity: 0.4; transform: scale(0.96); cursor: grabbing; }
+.card.placed { display: none; }
+.card.bounce {
+  animation: bounce .4s ease;
+}
+@keyframes bounce {
+  0%,100% { transform: translateX(0); }
+  25% { transform: translateX(-8px); }
+  75% { transform: translateX(8px); }
+}
+
+.card-letter {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 22px; height: 22px; border-radius: 50%;
+  font-size: 11px; font-weight: 800; color: white;
+  margin-bottom: 6px; flex-shrink: 0;
+}
+.card-title { font-size: 12px; font-weight: 700; color: var(--ink); margin-bottom: 4px; line-height: 1.3; }
+.card-quote { font-size: 11px; color: var(--dim); font-style: italic; line-height: 1.4; }
+
+/* MATRIX */
+.matrix-wrap { margin: 16px 0; }
+.axis-labels {
+  display: grid;
+  grid-template-columns: 32px 1fr 1fr;
+  gap: 0;
+  margin-bottom: 4px;
+}
+.axis-x-label {
+  text-align: center;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  padding: 6px 0;
+  border-radius: 6px;
+  margin: 0 3px;
+}
+.ax-no  { background: rgba(232,105,58,0.12); color: var(--rust); }
+.ax-yes { background: rgba(26,138,74,0.10);  color: var(--green); }
+
+.matrix-body { display: grid; grid-template-columns: 32px 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 3px; }
+
+.y-label-cell { display: contents; }
+.y-label {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-size: 10px; font-weight: 700;
+  letter-spacing: 0.5px; text-transform: uppercase;
+  padding: 8px 5px; border-radius: 6px;
+  text-align: center;
+  display: flex; align-items: center; justify-content: center;
+}
+.ay-high { grid-row: 1; grid-column: 1; }
+.ay-low  { grid-row: 2; grid-column: 1; }
+.ay-high { background: rgba(232,105,58,0.12); color: var(--rust); }
+.ay-low  { background: rgba(26,138,138,0.10); color: var(--teal); }
+
+.quadrant {
+  min-height: 220px;
+  border-radius: 12px;
+  border: 2px solid;
+  padding: 10px;
+  transition: all .2s;
+  position: relative;
+}
+.quadrant.drag-over {
+  transform: scale(1.01);
+  box-shadow: 0 0 0 3px rgba(107,66,200,0.3);
+}
+
+/* Quadrant colours */
+.q-danger  { background: rgba(232,105,58,0.06); border-color: rgba(232,105,58,0.25); }
+.q-commit  { background: rgba(26,138,74,0.06);  border-color: rgba(26,138,74,0.25); }
+.q-multi   { background: rgba(212,150,10,0.06); border-color: rgba(212,150,10,0.25); }
+.q-relativ { background: rgba(26,138,138,0.06); border-color: rgba(26,138,138,0.25); }
+
+.q-header {
+  margin-bottom: 8px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(0,0,0,0.08);
+}
+.q-stage {
+  font-size: 10px; font-weight: 800; letter-spacing: 1px;
+  text-transform: uppercase; margin-bottom: 2px;
+}
+.q-desc { font-size: 10px; color: var(--dim); line-height: 1.4; }
+
+.q-drop-zone {
+  min-height: 100px;
+  border: 1.5px dashed rgba(0,0,0,0.12);
+  border-radius: 8px;
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.q-drop-hint {
+  font-size: 11px; color: rgba(0,0,0,0.25);
+  text-align: center; padding: 20px 10px;
+  font-style: italic;
+}
+
+/* Placed cards in quadrant */
+.placed-card {
+  background: white;
+  border-radius: 8px;
+  padding: 8px 10px;
+  border-left: 4px solid;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+  animation: fadeIn .3s ease;
+}
+@keyframes fadeIn { from { opacity:0; transform:translateY(4px); } to { opacity:1; transform:none; } }
+
+.placed-letter {
+  display: inline-flex; align-items:center; justify-content:center;
+  width:18px;height:18px;border-radius:50%;
+  font-size:10px;font-weight:800;color:white;margin-bottom:4px;
+}
+.placed-title { font-size:11px;font-weight:700;color:var(--ink);margin-bottom:2px; }
+.placed-why {
+  font-size:10px;color:var(--dim);line-height:1.4;
+  border-top:1px solid rgba(0,0,0,0.06);margin-top:4px;padding-top:4px;
+}
+.placed-wrong {
+  background: rgba(192,57,43,0.05);
+  border-left-color: var(--err) !important;
+}
+.placed-wrong .placed-title { color: var(--err); }
+
+/* Complete banner */
+.complete-banner {
+  background: linear-gradient(135deg, #1A4A2A, #2D1660);
+  border-radius: 14px;
+  padding: 24px;
+  margin: 20px 0;
+  text-align: center;
+  display: none;
+  border: 2px solid var(--green);
+}
+.complete-banner.show { display: block; }
+.complete-banner h2 { color: #F2B138; font-size: 22px; margin-bottom: 8px; }
+.complete-banner p { color: #B8D8C8; font-size: 14px; }
+
+/* Reset button */
+.reset-btn {
+  background: var(--surface); border: 2px solid var(--border);
+  border-radius: 8px; padding: 8px 20px; font-size: 13px;
+  color: var(--dim); cursor: pointer; font-family: 'Inter', sans-serif;
+  margin: 10px auto; display: block; transition: all .2s;
+}
+.reset-btn:hover { border-color: var(--rust); color: var(--rust); }
+
+@media (max-width: 600px) {
+  .cards-grid { grid-template-columns: 1fr 1fr; }
+  .quadrant { min-height: 160px; }
+}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <h1>Perry's Matrix</h1>
+  <p>HUMN 110 &nbsp;|&nbsp; Arts and Culture &nbsp;|&nbsp; Lesson 10</p>
+  <p class="sub">Drag each card into the correct quadrant.</p>
+</div>
+
+<div class="wrap">
+
+  <div class="prog-row">
+    <div class="prog-bar"><div class="prog-fill" id="pf"></div></div>
+    <div class="prog-label" id="pl">0 / 8</div>
+  </div>
+
+  <div class="instructions">
+    <h3>How to use this</h3>
+    <p>Read each card below. Drag it into the quadrant that best matches: how serious the situation is (high or low stakes) and whether the person is using evidence or not. When you place a card correctly it will lock into place and explain why. If you place it in the wrong quadrant it will return to the tray.</p>
+  </div>
+
+  <!-- CARD TRAY -->
+  <div class="cards-section">
+    <span class="cards-title">Cards to place — drag each one into the matrix</span>
+    <div class="cards-grid" id="tray"></div>
+  </div>
+
+  <!-- MATRIX -->
+  <div style="background:rgba(107,66,200,0.08);border:1px solid rgba(107,66,200,0.25);border-radius:8px;padding:10px 16px;margin-bottom:12px;font-size:13px;color:#3D2E6B;">
+  <strong style="color:#6B42C8;">Perry's journey:</strong> &nbsp;Stage 1 (Dualism) → Stage 2 (Multiplicity) → Stage 3 (Relativism) → Stage 4 (Commitment). &nbsp;The matrix shows which combination of evidence and stakes each stage tends to produce — not a strict sequence.
+</div>
+<div class="matrix-wrap">
+
+    <!-- X axis headers -->
+    <div class="axis-labels">
+      <div></div>
+      <div class="axis-x-label ax-no">Without Evidence</div>
+      <div class="axis-x-label ax-yes">With Evidence</div>
+    </div>
+
+    <div class="matrix-body">
+      <!-- Y labels -->
+      <div class="y-label-cell">
+        <div class="y-label ay-high">High Stakes</div>
+        <div class="y-label ay-low">Low Stakes</div>
+      </div>
+
+      <!-- Q1: No evidence, High stakes = Dualism -->
+      <div class="quadrant q-danger" id="q-dualism" style="grid-row:1;grid-column:2;"
+           ondragover="onDragOver(event)" ondragleave="onDragLeave(event)" ondrop="onDrop(event,'dualism')">
+        <div class="q-header">
+          <div class="q-stage" style="color:#E8693A;">DUALISM &nbsp;(Stage 1)</div>
+          <div class="q-desc">Certain, no evidence, serious consequences</div>
+        </div>
+        <div class="q-drop-zone" id="dz-dualism">
+          <div class="q-drop-hint">Drop cards here</div>
+        </div>
+      </div>
+
+      <!-- Q2: With evidence, High stakes = Commitment -->
+      <div class="quadrant q-commit" id="q-commitment" style="grid-row:1;grid-column:3;"
+           ondragover="onDragOver(event)" ondragleave="onDragLeave(event)" ondrop="onDrop(event,'commitment')">
+        <div class="q-header">
+          <div class="q-stage" style="color:#1A8A4A;">COMMITMENT &nbsp;(Stage 4)</div>
+          <div class="q-desc">Evidence-based, high stakes, position owned</div>
+        </div>
+        <div class="q-drop-zone" id="dz-commitment">
+          <div class="q-drop-hint">Drop cards here</div>
+        </div>
+      </div>
+
+      <!-- Q3: No evidence, Low stakes = Multiplicity -->
+      <div class="quadrant q-multi" id="q-multiplicity" style="grid-row:2;grid-column:2;"
+           ondragover="onDragOver(event)" ondragleave="onDragLeave(event)" ondrop="onDrop(event,'multiplicity')">
+        <div class="q-header">
+          <div class="q-stage" style="color:#D4960A;">MULTIPLICITY &nbsp;(Stage 2)</div>
+          <div class="q-desc">All opinions equal, no reasoning, low stakes</div>
+        </div>
+        <div class="q-drop-zone" id="dz-multiplicity">
+          <div class="q-drop-hint">Drop cards here</div>
+        </div>
+      </div>
+
+      <!-- Q4: With evidence, Low stakes = Relativism -->
+      <div class="quadrant q-relativ" id="q-relativism" style="grid-row:2;grid-column:3;"
+           ondragover="onDragOver(event)" ondragleave="onDragLeave(event)" ondrop="onDrop(event,'relativism')">
+        <div class="q-header">
+          <div class="q-stage" style="color:#1A8A84;">RELATIVISM &nbsp;(Stage 3)</div>
+          <div class="q-desc">Evidence used, lower stakes, evaluating arguments</div>
+        </div>
+        <div class="q-drop-zone" id="dz-relativism">
+          <div class="q-drop-hint">Drop cards here</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <button class="reset-btn" onclick="resetAll()">Reset all cards</button>
+
+  <div class="complete-banner" id="completeBanner">
+    <h2>All 8 placed correctly.</h2>
+    <p>You have mapped every historical moment to a Perry stage. Use this thinking in your discussion — every argument you hear today belongs somewhere on this matrix.</p>
+  </div>
+
+</div>
+
+<script>
+const CARDS = [
+  {
+    id:'A', quadrant:'dualism', color:'#E8693A',
+    title:'The Doctor and the Leeches',
+    quote:'"This is what we do. This is what has always been done."',
+    desc:'A doctor in 1200 uses leeches because his teacher told him to. No testing. Complete certainty.',
+    why:'No evidence — just tradition and authority. The consequences were real patient harm. Classic Dualism: the expert said so, therefore it is true.',
+  },
+  {
+    id:'B', quadrant:'multiplicity', color:'#D4960A',
+    title:'The Film Student',
+    quote:'"Everyone has their own truth. Who am I to say otherwise?"',
+    desc:'A student refuses to engage with criticism of a film. All opinions are equal. No reasoning given.',
+    why:'No evidence, low stakes. The student is not wrong — but they are not thinking either. This is Multiplicity: accepting all views as equal to avoid the discomfort of forming one.',
+  },
+  {
+    id:'C', quadrant:'dualism', color:'#E8693A',
+    title:'The Skull Scientists',
+    quote:'"The data is clear. The conclusion is obvious. The policy is justified."',
+    desc:'Scientists in the 1800s used skull measurements to justify slavery and colonialism. No methodology check. Completely wrong.',
+    why:'Authority without evidence, catastrophic consequences. The certainty of Dualism — when applied at scale — enabled real atrocities. This is why Perry matters.',
+  },
+  {
+    id:'D', quadrant:'commitment', color:'#1A8A4A',
+    title:'The History Student',
+    quote:'"I have looked at the evidence. Here is what I think, and why."',
+    desc:'A student finds multiple historians who disagree with her textbook. She evaluates the sources and states a reasoned position.',
+    why:'Evidence used, clear position stated, open to being wrong. This is Commitment — not certainty, but reasoned ownership of a view. This is what the discussion today asks of you.',
+  },
+  {
+    id:'E', quadrant:'multiplicity', color:'#D4960A',
+    title:'The Friends Discussing Food',
+    quote:'"Taste is personal. All preferences are equally valid. End of discussion."',
+    desc:'Friends argue about food preferences. Nobody gives reasons. Everyone concludes it is all subjective and gives up.',
+    why:'Low stakes, no evidence, all views treated as equal. Multiplicity feels tolerant — but it shuts down thinking rather than opening it up.',
+  },
+  {
+    id:'F', quadrant:'commitment', color:'#1A8A4A',
+    title:'The Nurse Who Counted Deaths',
+    quote:'"The numbers do not lie. I cannot ignore what the evidence shows."',
+    desc:'A doctor collected death rate data showing handwashing saved lives. Senior colleagues laughed at him. He kept collecting evidence.',
+    why:'High stakes, strong evidence, position held under pressure. This is Commitment at its most courageous — defending a position against authority because the evidence demands it.',
+  },
+  {
+    id:'G', quadrant:'dualism', color:'#E8693A',
+    title:'The Government That Closed the Schools',
+    quote:'"Remove education, and all will be equal. This is the only truth."',
+    desc:'A government in the 1970s closed universities and banned books, certain this would create equality. No testing. Catastrophic results.',
+    why:'Complete ideological certainty, no evidence, extremely high stakes. The most dangerous form of Dualism: a total worldview that cannot be questioned from within.',
+  },
+  {
+    id:'H', quadrant:'relativism', color:'#1A8A84',
+    title:'The Researcher Who Asked How',
+    quote:'"Before I accept this conclusion, I need to understand how they reached it."',
+    desc:'A researcher questioned the methodology of skull-size studies. Found the measurements were flawed. Published findings. Not certain — but had evidence.',
+    why:'Evidence-based questioning, relatively lower personal stakes. This is Relativism: not rejecting the conclusion outright, but asking whether the reasoning holds up. The best academic habit.',
+  },
+];
+
+// ── State ──────────────────────────────────────────────────────────
+let placed = {}; // id -> quadrant placed in
+let dragId = null;
+let touchCard = null;
+let touchClone = null;
+
+// ── Build tray ─────────────────────────────────────────────────────
+function buildTray() {
+  const tray = document.getElementById('tray');
+  tray.innerHTML = '';
+  CARDS.forEach(card => {
+    if (placed[card.id] === card.quadrant) return; // correctly placed
+    const el = document.createElement('div');
+    el.className = 'card';
+    el.id = 'card-' + card.id;
+    el.draggable = true;
+    el.innerHTML = `
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
+        <div class="card-letter" style="background:${card.color}">${card.id}</div>
+        <div class="card-title">${card.title}</div>
+      </div>
+      <div class="card-quote">${card.quote}</div>
+    `;
+    // Desktop drag
+    el.addEventListener('dragstart', e => { dragId = card.id; el.classList.add('dragging'); e.dataTransfer.effectAllowed='move'; });
+    el.addEventListener('dragend', () => { el.classList.remove('dragging'); dragId = null; });
+    // Touch drag
+    el.addEventListener('touchstart', touchStart, { passive: false });
+    el.addEventListener('touchmove', touchMove, { passive: false });
+    el.addEventListener('touchend', touchEnd, { passive: false });
+    tray.appendChild(el);
+  });
+}
+
+// ── Drag events ────────────────────────────────────────────────────
+function onDragOver(e) { e.preventDefault(); e.currentTarget.classList.add('drag-over'); }
+function onDragLeave(e) { e.currentTarget.classList.remove('drag-over'); }
+
+function onDrop(e, quadrant) {
+  e.preventDefault();
+  e.currentTarget.classList.remove('drag-over');
+  if (!dragId) return;
+  placeCard(dragId, quadrant);
+}
+
+// ── Touch events ───────────────────────────────────────────────────
+function touchStart(e) {
+  const card = e.currentTarget;
+  touchCard = card;
+  const t = e.touches[0];
+  const rect = card.getBoundingClientRect();
+
+  touchClone = card.cloneNode(true);
+  touchClone.style.cssText = `
+    position:fixed;width:${rect.width}px;opacity:0.85;z-index:9999;
+    pointer-events:none;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,0.18);
+    left:${rect.left}px;top:${rect.top}px;transition:none;
+  `;
+  document.body.appendChild(touchClone);
+  card.style.opacity = '0.3';
+  e.preventDefault();
+}
+
+function touchMove(e) {
+  if (!touchClone) return;
+  const t = e.touches[0];
+  const clone = touchClone;
+  const w = parseInt(clone.style.width);
+  clone.style.left = (t.clientX - w/2) + 'px';
+  clone.style.top  = (t.clientY - 40) + 'px';
+  e.preventDefault();
+}
+
+function touchEnd(e) {
+  if (!touchClone || !touchCard) return;
+  const t = e.changedTouches[0];
+  touchClone.remove(); touchClone = null;
+  touchCard.style.opacity = '';
+
+  // Find which quadrant element is under the finger
+  const els = document.elementsFromPoint(t.clientX, t.clientY);
+  let target = null;
+  for (const el of els) {
+    if (el.classList.contains('quadrant')) { target = el; break; }
+    if (el.closest && el.closest('.quadrant')) { target = el.closest('.quadrant'); break; }
+  }
+
+  const cardData = CARDS.find(c => 'card-'+c.id === touchCard.id);
+  if (target && cardData) {
+    const qId = target.id.replace('q-','');
+    placeCard(cardData.id, qId);
+  }
+  touchCard = null;
+}
+
+// ── Place logic ────────────────────────────────────────────────────
+function placeCard(cardId, quadrant) {
+  const card = CARDS.find(c => c.id === cardId);
+  if (!card) return;
+
+  const correct = card.quadrant === quadrant;
+
+  if (correct) {
+    placed[card.id] = quadrant;
+    addToQuadrant(card, quadrant);
+    const el = document.getElementById('card-'+cardId);
+    if (el) el.remove();
+    updateProgress();
+    if (Object.keys(placed).length === CARDS.length) {
+      document.getElementById('completeBanner').classList.add('show');
+    }
+  } else {
+    // Bounce the card back
+    const el = document.getElementById('card-'+cardId);
+    if (el) {
+      el.classList.add('bounce');
+      setTimeout(() => el.classList.remove('bounce'), 500);
+    }
+    // Show brief wrong feedback in quadrant
+    showWrongFeedback(quadrant, card);
+  }
+}
+
+function addToQuadrant(card, quadrant) {
+  const dz = document.getElementById('dz-'+quadrant);
+  // Remove hint
+  const hint = dz.querySelector('.q-drop-hint');
+  if (hint) hint.remove();
+
+  const el = document.createElement('div');
+  el.className = 'placed-card';
+  el.style.borderLeftColor = card.color;
+  el.innerHTML = `
+    <div style="display:flex;align-items:center;gap:6px;margin-bottom:4px;">
+      <div class="placed-letter" style="background:${card.color};min-width:18px;">${card.id}</div>
+      <div class="placed-title">${card.title}</div>
+    </div>
+    <div class="placed-why">${card.why}</div>
+  `;
+  dz.appendChild(el);
+}
+
+function showWrongFeedback(quadrant, card) {
+  const wrongReasons = {
+    dualism:     'This quadrant is for situations with no evidence and very serious consequences.',
+    commitment:  'This quadrant is for situations where evidence is used in high-stakes situations.',
+    multiplicity:'This quadrant is for situations with no evidence and lower stakes.',
+    relativism:  'This quadrant is for situations where evidence is used in lower-stakes situations.',
+  };
+
+  const dz = document.getElementById('dz-'+quadrant);
+  const msg = document.createElement('div');
+  msg.style.cssText = 'background:rgba(192,57,43,0.08);border:1px solid rgba(192,57,43,0.25);border-radius:7px;padding:8px 10px;font-size:11px;color:#C0392B;animation:fadeIn .2s;';
+  msg.textContent = `✗ Card ${card.id} does not belong here. ${wrongReasons[quadrant]}`;
+  dz.appendChild(msg);
+  setTimeout(() => msg.remove(), 2500);
+}
+
+function updateProgress() {
+  const n = Object.keys(placed).length;
+  document.getElementById('pf').style.width = (n/8*100)+'%';
+  document.getElementById('pl').textContent = n+' / 8';
+}
+
+function resetAll() {
+  placed = {};
+  dragId = null;
+  // Clear drop zones
+  ['dualism','commitment','multiplicity','relativism'].forEach(q => {
+    const dz = document.getElementById('dz-'+q);
+    dz.innerHTML = '<div class="q-drop-hint">Drop cards here</div>';
+  });
+  document.getElementById('completeBanner').classList.remove('show');
+  updateProgress();
+  buildTray();
+}
+
+// ── Init ───────────────────────────────────────────────────────────
+buildTray();
+</script>
+</body>
+</html>
